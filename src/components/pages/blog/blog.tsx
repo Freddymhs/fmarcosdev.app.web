@@ -1,24 +1,34 @@
 import { useEffect, useState, useCallback } from "react";
 import { HelicalScrollCards } from "@fmarcosdev/helical-scroll-cards";
-import type { CardItem } from "@fmarcosdev/helical-scroll-cards";
 import { SEOHead } from "../../atoms";
 import PageContentLayout from "../../templates/page-content-layout/Page-Content-Layout";
+import ArticleDialog from "../../organisms/article-dialog/ArticleDialog";
+import ArticleList from "../../organisms/blog/ArticleList";
+import BlogViewToggle from "../../organisms/blog/BlogViewToggle";
 import useMediaQuery from "../../../hooks/useMediaQuery";
+import { useArticleParam } from "../../../hooks/useArticleParam";
+import {
+  BLOG_VIEW,
+  REDUCED_MOTION_QUERY,
+  type BlogView,
+} from "../../../constants/ui";
+import type { Article } from "../../../types/article";
 
-interface Article extends CardItem {
-  documentId: string;
-  createdAt: string;
-  updatedAt: string;
-  publishedAt: string;
-  content?: string;
-  richContent?: string;
-}
 interface BlogContentProps {
   articles: Article[];
   onLoadMore: () => void;
   hasMore: boolean;
   loadingMore: boolean;
+  autoScroll: boolean;
+  onOpenArticle: (documentId: string) => void;
 }
+
+const BLOG_TITLE = "Blog - Tech Articles & Insights";
+
+const getInitialView = (): BlogView =>
+  window.matchMedia(REDUCED_MOTION_QUERY).matches
+    ? BLOG_VIEW.LIST
+    : BLOG_VIEW.HELIX;
 
 const API_BASE_URL = `${import.meta.env.VITE_API_GATEWAY_URL}/api/articles`;
 
@@ -90,7 +100,14 @@ const Blog = () => {
   const { articles, isLoading, isAppending, error, hasMore, loadMore } =
     useArticles();
 
+  const [view, setView] = useState<BlogView>(getInitialView);
+  const { selectedArticle, openArticle, closeArticle } = useArticleParam(
+    articles,
+    !isLoading,
+  );
+
   const hasNoArticlesWithError = error && articles.length === 0;
+  const isListView = view === BLOG_VIEW.LIST;
 
   const renderContent = () => {
     if (isLoading) return null;
@@ -103,21 +120,37 @@ const Blog = () => {
       );
     }
     return (
-      <BlogContent
-        articles={articles}
-        onLoadMore={loadMore}
-        hasMore={hasMore}
-        loadingMore={isAppending}
-      />
+      <div className="flex flex-col flex-1 w-full h-full min-h-0">
+        <BlogViewToggle view={view} onChange={setView} />
+        {isListView ? (
+          <ArticleList
+            articles={articles}
+            onOpen={openArticle}
+            onLoadMore={loadMore}
+            hasMore={hasMore}
+            loadingMore={isAppending}
+          />
+        ) : (
+          <BlogContent
+            articles={articles}
+            onLoadMore={loadMore}
+            hasMore={hasMore}
+            loadingMore={isAppending}
+            autoScroll={!selectedArticle}
+            onOpenArticle={openArticle}
+          />
+        )}
+        <ArticleDialog article={selectedArticle} onClose={closeArticle} />
+      </div>
     );
   };
 
   return (
     <>
       <SEOHead
-        title="Blog - Tech Articles & Insights"
+        title={selectedArticle ? `${selectedArticle.title} - Blog` : BLOG_TITLE}
         description="Read my latest articles about web development, React, TypeScript, and modern programming techniques"
-        type="website"
+        type={selectedArticle ? "article" : "website"}
         keywords={[
           "blog",
           "articles",
@@ -145,6 +178,8 @@ const BlogContent = ({
   onLoadMore,
   hasMore,
   loadingMore,
+  autoScroll,
+  onOpenArticle,
 }: BlogContentProps) => {
   const { isDesktop } = useMediaQuery();
 
@@ -165,7 +200,11 @@ const BlogContent = ({
   };
 
   return (
-    <div className="flex flex-col flex-1 w-full h-full relative">
+    <div
+      className="flex flex-col flex-1 w-full h-full relative"
+      role="group"
+      aria-label="Vista 3D de artículos"
+    >
       <HelicalScrollCards<Article>
         // Key fuerza el re-mount al cambiar de breakpoint
         key={isDesktop ? "desktop" : "mobile"}
@@ -194,7 +233,8 @@ const BlogContent = ({
           helixLine: 0x7c9c3f,
         }}
         className=""
-        autoScroll={true}
+        autoScroll={autoScroll}
+        onCardClick={({ documentId }) => onOpenArticle(documentId)}
       />
     </div>
   );

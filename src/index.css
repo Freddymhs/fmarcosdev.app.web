@@ -1,5 +1,6 @@
 /* Tailwind CSS 4 with custom theme */
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @font-face {
   font-family: "Space Mono";
@@ -33,6 +34,27 @@
 
   /* View Transitions - Duraciones */
   --view-transition-duration: 400ms;
+}
+
+/* Lector de artículos: typography mapeado a los tokens del sitio.
+   No usar accent-green ni text-secondary para texto: no pasan AA sobre card-background. */
+.prose {
+  --tw-prose-body: var(--color-text-primary);
+  --tw-prose-headings: var(--color-footer-dark);
+  --tw-prose-lead: var(--color-text-primary);
+  --tw-prose-links: var(--color-footer-dark);
+  --tw-prose-bold: var(--color-text-primary);
+  --tw-prose-counters: var(--color-text-primary);
+  --tw-prose-bullets: var(--color-text-primary);
+  --tw-prose-hr: var(--color-separator);
+  --tw-prose-quotes: var(--color-text-primary);
+  --tw-prose-quote-borders: var(--color-accent-green);
+  --tw-prose-captions: var(--color-text-primary);
+  --tw-prose-code: var(--color-footer-dark);
+  --tw-prose-pre-code: var(--color-text-primary);
+  --tw-prose-pre-bg: var(--color-just-white);
+  --tw-prose-th-borders: var(--color-footer-dark);
+  --tw-prose-td-borders: var(--color-separator);
 }
 
 /* View Transitions - Solo fade-in del contenido nuevo */

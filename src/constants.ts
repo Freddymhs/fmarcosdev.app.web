@@ -13,6 +13,7 @@ export const BLOG_PAGE = "/blog";
 export const PROJECTS_PAGE = "/projects";
 export const CERTIFICATES_PAGE = "/certificates";
 export const NO_INCLUDED_ROUTE_TO_PAGE = "*";
+export const ARTICLE_PARAM = "articulo";
 export const AUTHOR_NAME = "Freddy Huaylla";
 export const PROFESSION = "ANALISTA PROGRAMADOR";
 export const WELCOME_MESSAGES = [

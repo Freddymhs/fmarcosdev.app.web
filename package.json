@@ -28,7 +28,7 @@
   "dependencies": {
     "@cloudinary/react": "^1.14.3",
     "@cloudinary/url-gen": "^1.21.0",
-    "@fmarcosdev/helical-scroll-cards": "^1.0.3",
+    "@fmarcosdev/helical-scroll-cards": "^1.1.0",
     "@fmarcosdev/ui-core": "^0.1.3",
     "@sentry/react": "^10.57.0",
     "@tailwindcss/typography": "^0.5.16",
