@@ -253,6 +253,7 @@ a {
                             <li>Integré la API transversal de Controles Fronterizos y los catálogos de insumos, mezclas y nutrientes (cascadas bidireccionales, componentes de mezcla, parámetros de análisis), dejando una colección Postman por PBI como evidencia de cada criterio de aceptación.</li>
                             <li>Remedié los reportes de SonarQube del BFF (~75 issues, de 71 a 6 en el reporte oficial en una semana) y de api.solicitudes (~110 issues): complejidad cognitiva, campos readonly, parsers y manejo de errores; y dejé un pre-commit (husky) con las 11 reglas de Sonar para que no vuelvan. Uniformé los errores de microservicios caídos como 502 genérico hacia el front y agregué el chequeo de migraciones pendientes al arrancar.</li>
                             <li>Operé con un flujo IA-first propio (Claude Code): comandos para bajar y entender cada PBI de Azure, construir la colección Postman, auditar, pre-commit y documentar, con 25 ADRs escritos; el método quedó documentado para portarlo a otros clientes.</li>
+                            <li>Diseñé una arquitectura para trabajar con IA como equipo y compartir información: un espacio común de decisiones y contexto, un catálogo interno de capacidades y métricas iguales para todos, como propuesta para estandarizar el uso de IA en SIIGSA.</li>
                         </ul>
             </div><div class="item">
                 <div class="item-header">
