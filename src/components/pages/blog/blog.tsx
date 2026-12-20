@@ -24,6 +24,8 @@ interface BlogContentProps {
 }
 
 const BLOG_TITLE = "Blog - Tech Articles & Insights";
+const BLOG_UNAVAILABLE_MESSAGE =
+  "Los artículos no están disponibles en este momento. Vuelve a intentarlo más tarde.";
 
 const getInitialView = (): BlogView =>
   window.matchMedia(REDUCED_MOTION_QUERY).matches
@@ -115,7 +117,9 @@ const Blog = () => {
     if (hasNoArticlesWithError) {
       return (
         <div className="flex items-center justify-center h-full">
-          <div className="text-red-500">{error}</div>
+          <p role="alert" className="px-6 text-center">
+            {BLOG_UNAVAILABLE_MESSAGE}
+          </p>
         </div>
       );
     }
