@@ -26,6 +26,11 @@
   `src/types/resume.ts` + `src/hooks/useResumeData.ts` + `src/__tests__/useResumeData.test.ts`
   en el mismo flujo.
 
+- **Respaldo si el API no responde**: `src/utils/loadResume.ts` usa
+  `src/generate-resume-files-by-workflow/resume-fallback.json`. Es generado
+  (`scripts/build-resume-fallback.js`, lo corre el workflow del CV): no editarlo a mano. Lleva una
+  lista cerrada de campos porque este repo es público; un campo nuevo que el sitio muestre se agrega ahí.
+
 - **`useResumeData` lee `education?.[0]?.studies`** — asume UNA entry en `education[]`. Si
   en el futuro hay múltiples instituciones (universidad + bootcamp), solo la primera contribuye.
   Caso real 2026-08-19: mover `studies` root → `education[0].studies` requirió sincronizar

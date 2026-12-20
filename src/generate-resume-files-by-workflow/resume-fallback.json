@@ -1,0 +1,919 @@
+{
+  "basics": {
+    "name": "Freddy Huaylla",
+    "label": "Fullstack Developer | React · Next.js · Node.js · TypeScript",
+    "image": "https://gravatar.com/userimage/178512464/8c8ef92b4688b3493ca52746b7775086.jpeg",
+    "email": "fmarcosdev@gmail.com",
+    "url": "https://fmarcos.dev",
+    "summary": "Desarrollador Fullstack con más de 5 años en JavaScript y TypeScript (Node.js, React, Next.js, NestJS, AdonisJS). Último proyecto: backend de microservicios en producción para el SAG (Estado de Chile), con APIs REST, DDD, SQL Server, PostgreSQL, Redis y Azure DevOps, bajo revisión de arquitectura en cada PR. Integro IA generativa en producto: chatbots con OpenAI, extracción de datos con visión y agentes con function calling. Trabajo con un flujo de desarrollo asistido por IA (Claude Code) que documento y reutilizo. También web scraping, CMS headless (Strapi) y WhatsApp Business; complementario en Flutter y Python. Prioridad: calidad medible con tests, SonarQube, performance y seguridad.",
+    "location": {
+      "city": "Santiago",
+      "countryCode": "CL",
+      "timezone": "UTC-4"
+    },
+    "profiles": [
+      {
+        "username": "freddymhs",
+        "network": "LinkedIn",
+        "url": "https://www.linkedin.com/in/freddymhs/"
+      },
+      {
+        "username": "Freddymhs",
+        "network": "GitHub",
+        "url": "https://github.com/Freddymhs"
+      },
+      {
+        "username": "projects",
+        "network": "Portfolio",
+        "url": "https://www.fmarcos.dev/projects"
+      },
+      {
+        "username": "fmarcosdev",
+        "network": "website",
+        "url": "https://www.fmarcos.dev"
+      },
+      {
+        "username": "fmarcos",
+        "network": "Hackerrank",
+        "url": "https://www.hackerrank.com/profile/fmarcos"
+      },
+      {
+        "username": "fmarcosdev",
+        "network": "x",
+        "url": "https://x.com/fmarcosdev"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "SIIGSA, para el SAG (Servicio Agrícola y Ganadero, Chile)",
+      "position": "Backend Developer (Node.js / AdonisJS · microservicios)",
+      "startDate": "2026-09",
+      "endDate": "2026-11",
+      "summary": "Desarrollo backend del Sistema de Laboratorio del SAG: 9 microservicios AdonisJS 6 / TypeScript / SQL Server en DDD, integrados por un BFF con Redis y Consul, gestionados en Azure DevOps con revisión de arquitectura por PR. En 7 semanas entregué 42 tareas en 4 microservicios (74 PRs mergeados a develop, con tests): la bandeja de recepción de muestras, el ciclo de estados y trazabilidad de la recepción, catálogos de insumos y mezclas, la integración con la API transversal de Controles Fronterizos y la remediación de SonarQube con pre-commit en el BFF.",
+      "highlights": [
+        "Construí la bandeja de recepción de muestras de laboratorio: KPIs por unidad organizacional (con desempate por pendientes), buscador con sugerencias y filtros, cómputo de días hábiles con feriados nacionales y comunales, y selectores restringidos a las unidades reales del usuario; el equipo adoptó el contrato de ese listado como plantilla para los demás módulos.",
+        "Implementé el ciclo de estados y la trazabilidad de la recepción (iniciar, cancelar y confirmar; verificación de sección; revisión y confirmación por muestra con la hora local del laboratorio) y el correo al solicitante al confirmar, entre tres microservicios y el BFF.",
+        "Integré la API transversal de Controles Fronterizos y los catálogos de insumos, mezclas y nutrientes (cascadas bidireccionales, componentes de mezcla, parámetros de análisis), dejando una colección Postman por PBI como evidencia de cada criterio de aceptación.",
+        "Remedié los reportes de SonarQube del BFF (~75 issues, de 71 a 6 en el reporte oficial en una semana) y de api.solicitudes (~110 issues): complejidad cognitiva, campos readonly, parsers y manejo de errores; y dejé un pre-commit (husky) con las 11 reglas de Sonar para que no vuelvan. Uniformé los errores de microservicios caídos como 502 genérico hacia el front y agregué el chequeo de migraciones pendientes al arrancar.",
+        "Operé con un flujo IA-first propio (Claude Code): comandos para bajar y entender cada PBI de Azure, construir la colección Postman, auditar, pre-commit y documentar, con 25 ADRs escritos; el método quedó documentado para portarlo a otros clientes.",
+        "Diseñé una arquitectura para trabajar con IA como equipo y compartir información: un espacio común de decisiones y contexto, un catálogo interno de capacidades y métricas iguales para todos, como propuesta para estandarizar el uso de IA en SIIGSA."
+      ],
+      "technologies": [
+        "AdonisJS 6",
+        "TypeScript (ESM)",
+        "Lucid ORM",
+        "SQL Server",
+        "VineJS",
+        "Japa",
+        "Testcontainers",
+        "Redis",
+        "Consul",
+        "DDD / bounded contexts",
+        "Azure DevOps",
+        "Postman / newman",
+        "SonarQube",
+        "husky",
+        "Claude Code"
+      ]
+    },
+    {
+      "name": "Depot Group",
+      "position": "Backend Developer / AI Engineer / Scraping ",
+      "startDate": "2025-07",
+      "endDate": "2025-12",
+      "summary": "Diseñé e implementé un ecosistema completo de automatización para procesos industriales, combinando un backoffice moderno en React 18 con un API robusta en NestJS. La solución integra CMS, scraping inteligente y servicios externos para gestionar usuarios, solicitudes y generación de reportes bajo demanda. Además, desarrollé un chatbot empresarial conectado a WhatsApp que automatiza la búsqueda de repuestos mediante IA y scraping dinámico, optimizando costos y tiempos de respuesta. A nivel de arquitectura, trabajé con microservicios escalables, manejo de concurrencia y resiliencia para asegurar estabilidad y eficiencia operativa.",
+      "highlights": [
+        "Desarrollé el chatbot de WhatsApp que automatiza la cotización de repuestos industriales, reduciendo el tiempo de respuesta de días a minutos: la IA decide si responde con datos guardados o busca información nueva, ejecuta seis funciones de negocio como el registro de clientes y la cotización, y protege la conversación con lógica anti-prompt injection, optimizando el costo por consulta.",
+        "Construí el servicio independiente de extracción de datos que alimenta al chatbot: navega portales y obtiene compatibilidad, datos de repuestos y disponibilidad de compra usando visión por IA, con 94% de tasa de éxito.",
+        "Implementé el backoffice interno sobre un CMS con panel en React: gestión de usuarios internos y externos, seguimiento de las solicitudes de clientes en tiempo real, mensajería masiva y generación de reportes bajo demanda para la toma de decisiones del negocio."
+      ],
+      "technologies": [
+        "Zustand",
+        "Zod",
+        "shadcn/ui",
+        "React 18",
+        "NestJS",
+        "Express.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma ORM",
+        "Zod Validation",
+        "Google OAuth2",
+        "Google Sheets API",
+        "Puppeteer",
+        "Browser Pool Management",
+        "Proxy Rotation (IPRoyal)",
+        "Health Monitoring",
+        "Connection Pooling",
+        "OpenAI Vision API",
+        "Rate Limiting",
+        "Twilio WhatsApp Business API",
+        "OpenAI Assistant API v2",
+        "OpenAI Tool Calling (function handlers)",
+        "Anti-prompt Injection",
+        "Circuit Breaker",
+        "Cache local-first",
+        "Strapi CMS v5.23",
+        "Swagger/OpenAPI",
+        "Thread Management",
+        "ESLint + Prettier",
+        "Axios HTTP Client",
+        "Socket.IO WebSockets",
+        "Styled Components"
+      ]
+    },
+    {
+      "name": "JL LTDA.",
+      "position": "Fullstack Developer",
+      "startDate": "2024-04",
+      "endDate": "2025-01",
+      "summary": "Diseñé e implementé un sistema POS multiplataforma enfocado en retail, construyendo un backend GraphQL con Nexus y Express sobre PostgreSQL, más un microservicio NestJS para reportes. La arquitectura soporta múltiples roles empresariales con control granular, sincronización en tiempo real mediante WebSockets y generación eficiente de reportes, optimizando la operación y toma de decisiones. En el frontend, desarrollé la aplicación en Flutter con integración de hardware POS como escáneres y impresoras térmicas, asegurando una experiencia fluida en Android y web. Además, integré autenticación y sincronización en tiempo real con Supabase, junto a pipelines CI/CD y servicios en AWS para automatizar despliegues y generación de reportes bajo demanda.",
+      "highlights": [
+        "Desarrollé en solitario el sistema POS multiplataforma (web y Android) que opera la venta diaria de 3 locales (cientos de transacciones al día) con 9 roles de usuario e integración de hardware de caja: escáner de códigos de barras e impresora térmica Bluetooth (ESC/POS).",
+        "Diseñé el backend GraphQL, núcleo del sistema, que sincroniza los locales en tiempo real vía WebSockets y gestiona el inventario con lotes FIFO, alertas de reposición y fechas de vencimiento.",
+        "Construí el microservicio de reportes que genera PDF/CSV bajo demanda en AWS y los envía por email, aislado del backend principal para no frenar la venta en vivo durante los picos."
+      ],
+      "technologies": [
+        "Flutter",
+        "Dart 3.4.1+",
+        "GraphQL",
+        "Apollo Server 4",
+        "Nexus",
+        "Express.js",
+        "NestJS",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma ORM",
+        "Supabase",
+        "Google OAuth2",
+        "GraphQL Subscriptions",
+        "WebSockets",
+        "Mobile Scanner",
+        "Bluetooth Print ESC/POS",
+        "AWS Lambda",
+        "Serverless Framework",
+        "Docker",
+        "AWS SQS",
+        "AWS S3",
+        "GitHub Actions",
+        "CI/CD",
+        "Role-based Access Control",
+        "Real-time Inventory Management",
+        "Hardware Integration",
+        "PDF/CSV Generation",
+        "Microservices Architecture",
+        "PWA"
+      ]
+    },
+    {
+      "name": "Klog",
+      "position": "Fullstack Developer & Technical Support",
+      "startDate": "2021-02",
+      "endDate": "2024-03",
+      "summary": "Trabajé en el desarrollo y evolución de una plataforma SaaS de logística marítima, utilizando React 18 y Next.js 13, donde contribuí a la construcción de componentes reutilizables y mejoras continuas del producto. Participé tanto en desarrollo frontend como en soporte técnico, asegurando estabilidad, escalabilidad y entrega constante de valor al negocio. Implementé integración con GraphQL mediante Apollo Client, optimizando la gestión de estado y mejorando la experiencia de usuario con técnicas como caché normalizada y actualizaciones optimistas. Además, modernicé el código migrando componentes legacy a hooks, reforcé la seguridad en feature flags y optimicé el rendimiento, resolviendo problemas críticos en módulos clave como tracking en tiempo real.",
+      "highlights": [
+        "Reduje el consumo de red de la plataforma normalizando la caché de Apollo (cada objeto se guarda una sola vez y todas las pantallas leen la misma entrada) tras detectar midiendo el patrón de consultas repetidas.",
+        "Implementé Optimistic UI para dar respuesta instantánea en zonas no críticas, y eliminé re-renders innecesarios detectados con el Profiler, como filtros que redibujaban más de 20 componentes.",
+        "Reforcé la seguridad usando una estrategia de hashes SHA-256 para usuarios no administradores, cerrando una fuga que exponía las capacidades y permisos de la plataforma; trabajé el control de acceso por roles (casbin) en frontend y backend.",
+        "Modernicé los componentes React sin frenar el desarrollo (cada PR que tocaba un componente de clase lo migraba a funcional) y migré el login al flujo nativo de Auth0, resolviendo un bug que bloqueaba a usuarios registrados.",
+        "Creé un programa para automatizar a base de scripts la geolocalización de 12.000 puertos, ahorrando semanas de trabajo manual al equipo de producto."
+      ],
+      "technologies": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Ant Design",
+        "GraphQL",
+        "Apollo Client",
+        "Context API",
+        "useReducer",
+        "ESLint",
+        "Prettier",
+        "Husky",
+        "Git",
+        "GitHub Actions",
+        "Vitest",
+        "Webpack",
+        "Chrome DevTools",
+        "Feature Flags",
+        "casbin (RBAC)",
+        "Auth0",
+        "Optimistic UI",
+        "Crypto (SHA-256)",
+        "google-map-react",
+        "Excel exports (xlsx / exceljs)",
+        "Design System interno",
+        "Apollo Server",
+        "Nexus (GraphQL code-first)",
+        "Prisma ORM",
+        "PostgreSQL",
+        "Redis (response cache + TTL)",
+        "Sentry",
+        "Jest",
+        "Python (scripts internos)"
+      ]
+    },
+    {
+      "name": "Tipddy",
+      "position": "FrontEnd Developer",
+      "startDate": "2020-06",
+      "endDate": "2021-01",
+      "summary": "Desarrollé soluciones frontend para el sector farmacéutico, trabajando principalmente con WordPress, PHP y JavaScript para crear sitios y funcionalidades personalizadas según necesidades del negocio. Me enfoqué en mejorar la experiencia de usuario, la usabilidad y el rendimiento, impactando directamente en la presencia digital y conversión de los clientes. Además, optimicé performance y SEO en múltiples proyectos, desarrollé temas y plugins a medida, y colaboré en iniciativas con React y Angular para construir interfaces más escalables. También trabajé en conjunto con equipos multidisciplinarios bajo metodologías ágiles, asegurando entregas eficientes y continuidad operativa..",
+      "highlights": [
+        "Diseñé y desarrollé soluciones frontend personalizadas para el sector farmacéutico, combinando WordPress, PHP, HTML, CSS y JavaScript para adaptar sitios y funcionalidades a requerimientos específicos del negocio. Enfocado en UI/UX y performance, contribuí a mejorar la experiencia del cliente final, la usabilidad y la presencia online de los clientes.",
+        "Contribuí en proyectos con React y Angular, desarrollando componentes reutilizables y funcionalidades avanzadas que facilitaron la escalabilidad de las interfaces. Este trabajo permitió mantener consistencia visual y acelerar entregas futuras."
+      ],
+      "technologies": [
+        "PHP",
+        "WordPress",
+        "CSS",
+        "HTML",
+        "JavaScript",
+        "React",
+        "Angular",
+        "JIRA",
+        "Metodologías Ágiles",
+        "UI/UX Optimization",
+        "SEO Optimization"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "AgriPlan API – NestJS + Fastify para datos agrícolas",
+      "description": "Backend NestJS 11 con Fastify que recolecta y normaliza datos climáticos (Open-Meteo, NASA Power), precios ODEPA, directorios curados, plaguicidas SAG y recomendaciones INIA para poblar Supabase; pensado para un Portal público para agricultores con rutinas cron de sincronización.",
+      "startDate": "2026-02",
+      "endDate": "2026-03",
+      "url": "https://agriplan-api.fmarcos.dev/docs",
+      "published": true,
+      "type": "Backend API Service",
+      "technologies": [
+        "NestJS 11",
+        "Fastify",
+        "Prisma 7",
+        "PostgreSQL 16",
+        "Supabase",
+        "Redis (CacheModule)",
+        "@nestjs/axios",
+        "@nestjs/schedule",
+        "class-validator",
+        "class-transformer",
+        "Pino (nestjs-pino)",
+        "Swagger/OpenAPI",
+        "Rate limiting",
+        "Jest + Supertest",
+        "GitHub Actions",
+        "Docker Compose"
+      ],
+      "githubUrl": "",
+      "image": "agriplan-api-nestjs_zibhpf",
+      "features": [
+        "Arquitectura limpia con separación de capas (clima, precios, histórico, directorio, módulos extra, rate limiting, tests e INIA)",
+        "Cron jobs cada 6 h para clima y precios y semanal para recomendaciones INIA que actualizan tablas Supabase (`clima_base`, `precios_mercado`, etc.)",
+        "Endpoints REST `/clima`, `/clima/sync`, `/precios`, `/precios/sync`, `/clima-historico`, `/directorio`, `/recomendaciones`, `/recomendaciones/sync` y `/plaguicidas` sirven al Portal público y herramientas de debugging",
+        "Rate limiting + caché Redis en el nivel Fastify protegen los endpoints públicos y los cron-triggered syncs mientras la lógica de cache/retry y saneamiento decimal se centraliza en `shared`",
+        "Cobertura de tests unitarios e integración con Jest/Supertest, migraciones Prisma, Swagger y health checks"
+      ],
+      "role": "Backend Engineer (API)",
+      "complexity": "High"
+    },
+    {
+      "name": "MyLends(Loans) - Gestión de Préstamos",
+      "description": "Aplicación móvil multiplataforma para gestión de préstamos empresariales, implementando Clean Architecture de 4 capas con BLoC Pattern, Supabase como  backend y programación funcional con Either types para manejo de errores tipados.",
+      "startDate": "2025-07",
+      "endDate": "2025-12",
+      "url": "",
+      "published": true,
+      "type": "Mobile App",
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "Clean Architecture",
+        "BLoC Pattern",
+        "Supabase",
+        "PostgreSQL",
+        "Google Sign-In",
+        "GetIt",
+        "Hive BD",
+        "Go Router"
+      ],
+      "githubUrl": "https://github.com/Freddymhs/loans",
+      "image": "mylends_fullpage",
+      "features": [
+        "Clean Architecture (4 capas)",
+        "SOLID Principles",
+        "BLoC + Cubit State Management",
+        "Functional Error Handling (Either<Failure, Success>)",
+        "Google OAuth Authentication",
+        "Offline-first con caché local",
+        "Multi-plataforma (iOS, Android, Web)"
+      ],
+      "role": "Mobile Developer",
+      "complexity": "High"
+    },
+    {
+      "name": "MyLends PWA – Gestión de préstamos entre empresas",
+      "description": "PWA para gestionar préstamos de ítems y productos entre empresas: registra qué se prestó y a quién, marca devoluciones y lleva un historial auditado de cambios por préstamo. Cada usuario pertenece a una empresa y presta a usuarios de otras. React 18 con Ant Design 5, Firebase Realtime Database y login con Google, con interfaz pensada para móvil.",
+      "startDate": "2024-07",
+      "endDate": "-infinite-",
+      "url": "https://github.com/Freddymhs/my-lends",
+      "published": true,
+      "type": "Web App (PWA)",
+      "technologies": [
+        "React 18",
+        "Ant Design 5",
+        "React Router 6",
+        "Firebase Realtime Database",
+        "Firebase Authentication (Google OAuth)",
+        "Workbox",
+        "dayjs",
+        "react-swipeable-list"
+      ],
+      "githubUrl": "https://github.com/Freddymhs/my-lends",
+      "image": "",
+      "features": [
+        "Préstamos entre empresas con ciclo de vida por estados",
+        "Historial de cambios auditado por préstamo",
+        "Login con Google y ruta privada en el cliente",
+        "Interfaz móvil con listas deslizables"
+      ],
+      "role": "Full Stack",
+      "complexity": "Medium"
+    },
+    {
+      "name": "fmarcos.dev – Portfolio SPA con pipeline de generación de CV",
+      "description": "SPA profesional basada en React 19 + Vite que consume el mismo JSON Resume que alimenta el sitio, combinando Atomic Design con un componente DailyFocus que resalta prioridades. La misma data se transforma automáticamente en HTML/PDF/DOCX durante el CI usando un tema ATS propio publicado en npm (jsonresume-theme-dev-ats-es), fork personalizado con soporte español y formato de fechas estándar ATS. Los artefactos se publican desde la rama development gracias a GitHub Actions, guardando los archivos en src/generate-resume-files-by-workflow. El frontend se conecta a un ecosistema de microservicios con patrón BFF: api.gateway (NestJS) actúa como único punto de entrada orquestando api.resume y api.blog (Strapi CMS), cada servicio deployado y escalable independientemente.",
+      "startDate": "2025-05",
+      "endDate": "-infinite-",
+      "url": "https://www.fmarcos.dev/",
+      "published": true,
+      "type": "Personal Website & Resume Automation",
+      "technologies": [
+        "React 19",
+        "Vite",
+        "TypeScript",
+        "Tailwind CSS 4",
+        "React Router 7",
+        "Atomic Design",
+        "@fmarcosdev/ui-core",
+        "jsonresume-theme-dev-ats-es (npm)",
+        "JSON Resume",
+        "resume-cli",
+        "wkhtmltopdf",
+        "pandoc",
+        "GitHub Actions",
+        "Cloudinary",
+        "Vitest",
+        "Cypress",
+        "react-markdown",
+        "three",
+        "NestJS",
+        "Strapi CMS",
+        "Docker",
+        "API Gateway",
+        "Microservicios"
+      ],
+      "githubUrl": "https://github.com/Freddymhs/fmarcosdev.app.web",
+      "features": [
+        "Biblioteca de componentes atómicos y áreas templated alineadas con la librería local @fmarcosdev/ui-core y validación global de variables CSS",
+        "Publicó y mantiene jsonresume-theme-dev-ats-es en npm (fork con soporte ATS en español, fechas MM/YYYY y filtrado por flag published); pipeline CI/CD genera CV en HTML/PDF/DOCX en cada push usando resume-cli + wkhtmltopdf + pandoc, reposiciona los artefactos en el repo y sincroniza main automáticamente",
+        "Blog con helical scroll (three.js) que consume un API público configurable vía VITE_API_GATEWAY_URL, maneja paginación, errores y carga incremental de tarjetas",
+        "DailyFocusPill con hooks personalizados para mostrar proyectos/estudios incompletos y navega entre Landing y Main Layouts",
+        "Suite de calidad: Vitest, Cypress y comandos tsc -b + vite build generan confianza antes de publicar"
+      ],
+      "role": "Fullstack Developer / Automation",
+      "complexity": "High"
+    },
+    {
+      "name": "fmarcosdev.api.resume",
+      "description": "Microservicio NestJS que sirve los datos de este currículum (resume.json) a la web y a los modelos de lenguaje: dump completo, proyectos, estudios, skills y un briefing plano para LLM (career-matrix) con NORTE, brechas y fortalezas. Sin base de datos, con Swagger, Sentry opcional y despliegue por CI.",
+      "startDate": "2026-04",
+      "endDate": "-infinite-",
+      "url": "https://resume.fmarcos.dev/api/resume",
+      "published": true,
+      "type": "Backend API Service",
+      "technologies": [
+        "NestJS",
+        "TypeScript",
+        "Swagger/OpenAPI",
+        "Sentry",
+        "SWC",
+        "Jest",
+        "GitHub Actions",
+        "@fmarcosdev/git-hooks"
+      ],
+      "githubUrl": "",
+      "image": "",
+      "features": [
+        "Endpoints filtrados por proyectos terminados y estudios completados",
+        "career-matrix: briefing de texto plano para consumo por LLM",
+        "Datos desde un único resume.json, sin base de datos",
+        "Despliegue automático por CI y aviso a la web"
+      ],
+      "role": "Backend Engineer",
+      "complexity": "Medium"
+    },
+    {
+      "name": "fmarcosdev.api.blog",
+      "description": "Microservicio CMS headless con Strapi para gestionar el contenido del blog (artículos, FAQs y similares), con plugin de Sentry y despliegue y migración de contenido por CI.",
+      "startDate": "2025-06",
+      "endDate": "-infinite-",
+      "url": "",
+      "published": true,
+      "type": "Backend CMS / Microservice",
+      "technologies": [
+        "Strapi",
+        "TypeScript",
+        "React",
+        "styled-components",
+        "Sentry",
+        "GitHub Actions"
+      ],
+      "githubUrl": "",
+      "image": "",
+      "features": [
+        "CMS headless para artículos y FAQs",
+        "Migración de contenido por workflow",
+        "Despliegue automático por CI"
+      ],
+      "role": "Backend Engineer",
+      "complexity": "Medium"
+    },
+    {
+      "name": "fmarcosdev.api.gateway",
+      "description": "API Gateway en NestJS que centraliza el acceso a los microservicios de fmarcos.dev: enruta con @nestjs/axios, documenta con Swagger, reporta errores a Sentry y se despliega por CI.",
+      "startDate": "2025-06",
+      "endDate": "-infinite-",
+      "url": "",
+      "published": true,
+      "type": "Backend API Service",
+      "technologies": [
+        "NestJS",
+        "TypeScript",
+        "Axios",
+        "Swagger/OpenAPI",
+        "Sentry",
+        "Supertest",
+        "GitHub Actions"
+      ],
+      "githubUrl": "",
+      "image": "",
+      "features": [
+        "Punto de entrada único a varios microservicios",
+        "Documentación Swagger",
+        "Despliegue automático por CI"
+      ],
+      "role": "Backend Engineer",
+      "complexity": "Medium"
+    },
+    {
+      "name": "fmarcosdev.ui-core",
+      "description": "Librería de componentes React con TypeScript para compartir UI entre proyectos (la usa fmarcosdev.app.web). Versionada y publicada con semantic-release.",
+      "startDate": "2026-01",
+      "endDate": "-infinite-",
+      "url": "https://github.com/Freddymhs/fmarcosdev.ui-core",
+      "published": true,
+      "type": "UI Library",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "tsup",
+        "semantic-release",
+        "GitHub Actions"
+      ],
+      "githubUrl": "https://github.com/Freddymhs/fmarcosdev.ui-core",
+      "image": "",
+      "features": [
+        "Componentes React compartidos entre proyectos",
+        "Versionado y publicación automáticos con semantic-release"
+      ],
+      "role": "Frontend Engineer",
+      "complexity": "Low"
+    },
+    {
+      "name": "fmarcosdev.helical-scroll-cards",
+      "description": "Componente de scroll helicoidal 3D para React con Three.js: virtualizado, paginado, táctil, seguro para SSR y totalmente tipado. Versionado con semantic-release.",
+      "startDate": "2026-04",
+      "endDate": "-infinite-",
+      "url": "https://github.com/Freddymhs/fmarcosdev.helical-scroll-cards",
+      "published": true,
+      "type": "UI Library",
+      "technologies": [
+        "React",
+        "Three.js",
+        "TypeScript",
+        "semantic-release",
+        "GitHub Actions"
+      ],
+      "githubUrl": "https://github.com/Freddymhs/fmarcosdev.helical-scroll-cards",
+      "image": "",
+      "features": [
+        "Scroll helicoidal 3D con Three.js",
+        "Virtualizado, paginado y táctil",
+        "Compatible con SSR y totalmente tipado"
+      ],
+      "role": "Frontend Engineer",
+      "complexity": "Medium"
+    },
+    {
+      "name": "PriorityBox APP",
+      "description": "Aplicación React Native que implementa la Matriz de Eisenhower para organizar y priorizar deseos vs necesidades. Permite clasificar elementos según relevancia (alta/baja) y tipo (deseo/necesidad) para facilitar decisiones más conscientes.",
+      "startDate": "2024-02",
+      "endDate": "2025-01",
+      "url": "https://github.com/Freddymhs/priorityBox",
+      "published": true,
+      "type": "Mobile App",
+      "technologies": [
+        "React Native",
+        "Expo",
+        "Firebase Realtime Database",
+        "React Navigation",
+        "Native Base"
+      ],
+      "githubUrl": "https://github.com/Freddymhs/priorityBox",
+      "image": "prioritybox-matriz-image",
+      "features": [
+        "Matriz de Eisenhower (4 cuadrantes: deseos/necesidades + relevancia)",
+        "Gestión de listas personalizadas",
+        "Clasificación y reorganización de elementos",
+        "Sincronización en tiempo real con Firebase",
+        "Guía interactiva del método"
+      ],
+      "role": "Full-stack Developer",
+      "complexity": "Medio"
+    },
+    {
+      "name": "LinKs (noTabs)",
+      "description": "Extensión de Chrome ligera para guardar links de trabajo/estudio, agruparlos por tags y abrirlos rápido desde el navegador. Pensada para mi flujo diario de estudio y trabajo.",
+      "startDate": "2023-04",
+      "endDate": "2023-06",
+      "url": "",
+      "published": true,
+      "type": "Chrome Extension / Web App",
+      "technologies": [
+        "React 18",
+        "TypeScript",
+        "Tailwind CSS 4",
+        "Webpack 5",
+        "LocalStorage"
+      ],
+      "githubUrl": "",
+      "image": "notab-extension-freddy",
+      "features": [
+        "Tags predefinidos (trabajo, development, lectura, soporte, mochila, otros)",
+        "Alta/baja de links con contador",
+        "Abrir todos los links de una categoría en nuevas pestañas",
+        "Exportar/importar JSON para backup",
+        "UI dark simple y responsive"
+      ],
+      "role": "Developer",
+      "complexity": "Simple"
+    },
+    {
+      "name": "GEOTRANS - Maquinarias y Transportes",
+      "description": "Diseñé y desarrollé un sitio web corporativo moderno y optimizado para una empresa con más de 20 años en el rubro del transporte y maquinaria pesada en el norte de Chile. Implementé una arquitectura JAMstack con Gatsby y React, integrando formularios sin servidor con AWS Lambda, API Gateway y SES. Enfocado en SEO, rendimiento, experiencia de usuario y soporte multiidioma (español/inglés), el proyecto está desplegado como PWA de alta performance.",
+      "startDate": "2020-04",
+      "endDate": "2020-05",
+      "url": "https://geotrans.vercel.app",
+      "published": true,
+      "type": "Website Empresarial",
+      "technologies": [
+        "Gatsby",
+        "React",
+        "JavaScript",
+        "AWS Lambda",
+        "API Gateway",
+        "AWS SES",
+        "SEO Optimization",
+        "PWA",
+        "GraphQL",
+        "React i18next",
+        "React Helmet",
+        "Styled Components",
+        "React Parallax",
+        "Gatsby Plugins",
+        "Bootstrap"
+      ],
+      "githubUrl": "https://github.com/Freddymhs/gatsby-geotrans-web",
+      "image": "geotransFullPage_zeqlel",
+      "features": [
+        "Multi-language (ES/EN)",
+        "SEO Optimized",
+        "PWA",
+        "Serverless Contact Forms (AWS SES + Lambda)",
+        "Image Gallery",
+        "High Performance"
+      ],
+      "role": "Full-stack Developer",
+      "complexity": "Simple"
+    }
+  ],
+  "skills": [
+    {
+      "name": "AI/ML Integration",
+      "level": "Intermediate",
+      "keywords": [
+        "OpenAI API",
+        "OpenAI Vision API",
+        "Conversational AI",
+        "OpenAI Assistant API",
+        "Agentes IA (function calling)",
+        "Claude Code",
+        "Context engineering",
+        "Orquestación de agentes"
+      ]
+    },
+    {
+      "name": "Backend/API Development",
+      "level": "Advanced",
+      "keywords": [
+        "Node.js",
+        "Express.js",
+        "NestJS",
+        "AdonisJS",
+        "Lucid ORM",
+        "VineJS",
+        "GraphQL",
+        "Apollo Server",
+        "REST APIs",
+        "WebSockets",
+        "Socket.IO",
+        "Prisma",
+        "Nexus",
+        "Zod Validation",
+        "GraphQL Subscriptions"
+      ]
+    },
+    {
+      "name": "Web Scraping & Automation",
+      "level": "Advanced",
+      "keywords": [
+        "Puppeteer",
+        "NestJS Scraper Architecture",
+        "Browser Pool Management",
+        "Proxy Rotation",
+        "Screenshot Automation",
+        "Rate Limiting"
+      ]
+    },
+    {
+      "name": "Backend Architecture",
+      "level": "Advanced",
+      "keywords": [
+        "Microservicios",
+        "DDD / Bounded Contexts",
+        "BFF (Backend for Frontend)",
+        "Modular Architecture",
+        "Clean Architecture",
+        "System Design",
+        "Consul (config por ambiente)",
+        "Swagger/OpenAPI Documentation",
+        "Error Handling Middleware"
+      ]
+    },
+    {
+      "name": "Frontend Development",
+      "level": "Advanced",
+      "keywords": [
+        "React",
+        "Next.js",
+        "Next.js App Router",
+        "Tailwind CSS",
+        "TypeScript",
+        "JavaScript",
+        "Context API",
+        "Hooks Personalizados",
+        "Ant Design",
+        "Material UI",
+        "Styled Components",
+        "Webpack",
+        "UI/UX Optimization",
+        "SEO Optimization",
+        "React Router DOM",
+        "React i18next",
+        "React Helmet",
+        "Bootstrap",
+        "Apollo Client",
+        "PWA"
+      ]
+    },
+    {
+      "name": "CMS & Content Management",
+      "level": "Intermediate",
+      "keywords": [
+        "Strapi CMS",
+        "Content Modeling",
+        "Media Management",
+        "Headless CMS"
+      ]
+    },
+    {
+      "name": "Database & Auth",
+      "level": "Advanced",
+      "keywords": [
+        "PostgreSQL",
+        "SQL Server",
+        "Redis",
+        "SQLite3",
+        "Supabase",
+        "Prisma",
+        "Database Design",
+        "Google OAuth2",
+        "JWT",
+        "Firebase Realtime Database",
+        "Firebase Authentication"
+      ]
+    },
+    {
+      "name": "Mobile Development",
+      "level": "Intermediate",
+      "keywords": [
+        "Flutter",
+        "Cross-platform",
+        "React Native",
+        "Mobile Scanner",
+        "Bluetooth Print ESC/POS"
+      ]
+    },
+    {
+      "name": "Development Tools",
+      "level": "Advanced",
+      "keywords": [
+        "CI/CD",
+        "SonarQube",
+        "Jest",
+        "Japa",
+        "Testcontainers",
+        "Postman / newman",
+        "Chrome DevTools",
+        "Vitest",
+        "Performance Optimization",
+        "Vite",
+        "ESLint",
+        "Prettier",
+        "Husky"
+      ]
+    },
+    {
+      "name": "External Integrations",
+      "level": "Advanced",
+      "keywords": [
+        "Twilio API",
+        "WhatsApp Business API",
+        "Google Sheets API",
+        "AWS SQS",
+        "AWS S3",
+        "Redis Pub/Sub",
+        "AWS Lambda"
+      ]
+    },
+    {
+      "name": "Methodologies & Patterns",
+      "level": "Advanced",
+      "keywords": [
+        "Feature Flags",
+        "API-first Architecture",
+        "Agile/Scrum",
+        "Code Refactoring",
+        "Circuit Breaker",
+        "Conventional Commits"
+      ]
+    },
+    {
+      "name": "DevOps & Infrastructure",
+      "level": "Intermediate",
+      "keywords": [
+        "Docker",
+        "Monorepo",
+        "GitHub Actions",
+        "Azure DevOps",
+        "Vercel",
+        "PM2"
+      ]
+    },
+    {
+      "name": "Design Patterns",
+      "level": "Advanced",
+      "keywords": [
+        "Higher-Order Components (HOC)",
+        "Render Props",
+        "Compound Components",
+        "Container/Presentational",
+        "Custom Hooks",
+        "Factory Pattern",
+        "Singleton"
+      ]
+    },
+    {
+      "name": "Fundamentos & Principios",
+      "level": "Advanced",
+      "keywords": [
+        "SOLID (SRP)",
+        "SOLID (Open/Closed)",
+        "SSOT",
+        "Closure",
+        "Event Loop",
+        "Garbage Collection"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "INACAP",
+      "area": "Técnico Superior",
+      "studyType": "Técnico de Nivel Superior en Analista Programador",
+      "startDate": "2017-03",
+      "endDate": "2019-12"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Introduction-to-Model-Context-Protocol",
+      "issuer": "Anthropic",
+      "date": "2026-02",
+      "url": "https://verify.skilljar.com/c/4fyc4jtikimo?",
+      "category": "ai"
+    },
+    {
+      "name": "Claude-Code-in-Action",
+      "issuer": "Anthropic",
+      "date": "2025-12",
+      "url": "https://verify.skilljar.com/c/psa8ywhm6twg",
+      "category": "ai"
+    },
+    {
+      "name": "AI-Fluency",
+      "issuer": "Anthropic",
+      "date": "2025-12",
+      "url": "https://verify.skilljar.com/c/aw76s9syi69n",
+      "category": "ai"
+    },
+    {
+      "name": "Node.js-esencial",
+      "issuer": "LinkedIn Learning",
+      "date": "2021-03",
+      "url": "https://www.linkedin.com/learning/certificates/2ebd0574778e42520f590121223029b368051e28af528ff3a301c55cdcf10e0f?trk=backfilled_certificate&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BnRGVje0tQxydqZMnCFBaGA%3D%3D",
+      "category": "backend"
+    },
+    {
+      "name": "Javascript-avanzado:-Buenas-Practicas",
+      "issuer": "LinkedIn Learning",
+      "date": "2021-02",
+      "url": "https://www.linkedin.com/learning/certificates/a335b74b1c83af91aa1afa6a59e61c5217be40c03a0714f924501579f04e8df2?trk=backfilled_certificate&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BOIWRW6BHQoWoLcTlhIgfNg%3D%3D",
+      "category": "frontend"
+    },
+    {
+      "name": "Curso-de-ECMAScript-6+",
+      "issuer": "Platzi",
+      "date": "2022-02",
+      "url": "https://platzi.com/p/freddyhuaylla/curso/1815-ecmascript-6/diploma/detalle/",
+      "category": "frontend"
+    },
+    {
+      "name": "JavaScript-avanzado:-Expresiones-regulares",
+      "issuer": "LinkedIn Learning",
+      "date": "2021-03",
+      "url": "https://www.linkedin.com/learning/certificates/78f3324d3b5dba3625bbd48999e3382fd5f73b7ed09d79d4efc5c1e27c64822e?trk=backfilled_certificate",
+      "category": "frontend"
+    },
+    {
+      "name": "Fundamentos-big-data-tecnicas",
+      "issuer": "LinkedIn Learning",
+      "date": "2021-01",
+      "url": "https://www.linkedin.com/learning/certificates/3e6bd5ac2409e2cf4c6b730697ae99c9c633a0d3ed4f900b85e142b4c5277936?trk=backfilled_certificate&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BOIWRW6BHQoWoLcTlhIgfNg%3D%3D",
+      "category": "data"
+    },
+    {
+      "name": "SCRUM-roles",
+      "issuer": "LinkedIn Learning",
+      "date": "2020-11",
+      "url": "https://www.linkedin.com/learning/certificates/86f9717d5ff0fd9f5ecdc592dc683bdc0eb0a938abd577119b69d839594b0be4?",
+      "category": "proceso"
+    },
+    {
+      "name": "introduccion-basico-IA",
+      "issuer": "Google Actívate",
+      "date": "2021-03",
+      "url": "",
+      "category": "ai"
+    },
+    {
+      "name": "Cloud-Computing",
+      "issuer": "Google Actívate",
+      "date": "2020-08",
+      "url": "",
+      "category": "cloud"
+    },
+    {
+      "name": "Desarrollo-de-Apps",
+      "issuer": "Google Actívate",
+      "date": "2020-11",
+      "url": "",
+      "category": "mobile"
+    }
+  ],
+  "meta": {
+    "lastUpdated": "2026-12-15"
+  }
+}

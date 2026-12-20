@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { renderHook, act } from "@testing-library/react";
+import { renderHook, act, waitFor } from "@testing-library/react";
 import { useResumeData } from "../hooks/useResumeData";
 import { clearResumeRequests } from "../utils/fetchResumeOnce";
 
@@ -100,6 +100,16 @@ describe("useResumeData", () => {
     const { result } = renderHook(() => useResumeData());
     await act(async () => {});
     expect(Array.isArray(result.current.work)).toBe(true);
+  });
+
+  it("si el API falla, muestra la copia local en vez de quedar vacío", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
+    const { result } = renderHook(() => useResumeData());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.projects.length).toBeGreaterThan(0);
+    expect(result.current.work.length).toBeGreaterThan(0);
+    expect(result.current.error).toBeNull();
   });
 
   it("devuelve habilidades", async () => {

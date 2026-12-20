@@ -74,16 +74,30 @@ jobs:
           echo "✅ API_RESUME_URL — ${{ secrets.API_RESUME_URL }}"
 
       - name: 📥 Fetch resume.json from api.resume
-        run: curl -f "${{ secrets.API_RESUME_URL }}/api/resume" -o resume.json
+        id: resume
+        # Un push no cambia el CV: si el API está caído se conservan los archivos que ya hay.
+        # En resume-updated o a mano sí falla, porque ahí lo que se pide es regenerarlos.
+        run: |
+          if curl -f "${{ secrets.API_RESUME_URL }}/api/resume" -o resume.json; then
+            echo "fetched=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            echo "::warning::api.resume no responde; se conservan los CV ya generados"
+            echo "fetched=false" >> "$GITHUB_OUTPUT"
+          else
+            exit 1
+          fi
 
       - name: 📋 Generate Multi Documents
+        if: steps.resume.outputs.fetched == 'true'
         run: |
           npx resumed render resume.json --theme @fmarcosdev/jsonresume-theme-dev-ats-es --output cv.html
           wkhtmltopdf cv.html cv.pdf
           pandoc cv.html -o cv.docx
           ls
+          node scripts/build-resume-fallback.js
 
       - name: 📂 Move Generated Files
+        if: steps.resume.outputs.fetched == 'true'
         run: |
           mkdir -p src/generate-resume-files-by-workflow
           mv cv.html src/generate-resume-files-by-workflow/cv.html
